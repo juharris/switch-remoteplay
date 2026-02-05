@@ -1,4 +1,4 @@
-FROM node:14.4-alpine
+FROM node:20-alpine
 
 WORKDIR /app
 
@@ -13,4 +13,4 @@ COPY src/ ./src/
 
 RUN yarn build
 
-CMD yarn start-prod
+CMD ["yarn", "start-prod"]

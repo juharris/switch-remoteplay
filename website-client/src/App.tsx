@@ -1,55 +1,57 @@
 import blue from '@material-ui/core/colors/blue'
 import CssBaseline from '@material-ui/core/CssBaseline'
-import { createMuiTheme, createStyles, ThemeProvider, withStyles, WithStyles } from '@material-ui/core/styles'
+import {createStyles, Theme, ThemeProvider, WithStyles, withStyles} from '@material-ui/core/styles'
+import {createTheme} from "@material-ui/core"
 import React from 'react'
-import { BrowserRouter as Router, Route, Switch } from 'react-router-dom'
+import {BrowserRouter as Router, Route, Routes} from 'react-router-dom'
 import 'typeface-roboto'
 import './App.css'
 import CustomAppBar from './AppBar'
 import PlayGame from './components/PlayGame'
 
-const theme = createMuiTheme({
-	palette: {
-		type: 'dark',
-		primary: blue,
-	},
+// In MUI v4, the function is actually createMuiTheme
+// (createTheme was introduced in v5, though aliased in late v4 versions)
+const theme = createTheme({
+    palette: {
+        type: 'dark',
+        primary: blue,
+    },
 })
 
-// Can take a Theme as input.
-const styles = () => createStyles({
-	root: {
-		display: 'flex',
-		flexDirection: 'column',
-		// backgroundColor: palette.background.default,
-		// color: palette.primary.main,
-	},
-	app: {
-		marginTop: '10px',
-	}
+const styles = (theme: Theme) => createStyles({
+    root: {
+        display: 'flex',
+        flexDirection: 'column',
+        minHeight: '100vh',
+    },
+    app: {
+        marginTop: '10px',
+    }
 })
 
-class App extends React.Component<WithStyles<typeof styles>> {
-	render(): React.ReactNode {
-		const { classes } = this.props
+// Define the Props interface to include WithStyles
+type Props = WithStyles<typeof styles>
 
-		return (<Router>
-			<ThemeProvider theme={theme}>
-				<CssBaseline />
-				<div className={classes.root}>
-					<CustomAppBar />
-					<div className={classes.app}>
-						{/* A <Switch> looks through its children <Route>s and
-            renders the first one that matches the current URL. */}
-						<Switch>
-							<Route path="/">
-								<PlayGame />
-							</Route>
-						</Switch>
-					</div>
-				</div>
-			</ThemeProvider>
-		</Router >)
-	}
+class App extends React.Component<Props> {
+    render(): React.ReactNode {
+        const {classes} = this.props
+
+        return (
+            <ThemeProvider theme={theme}>
+                <CssBaseline/>
+                <Router>
+                    <div className={classes.root}>
+                        <CustomAppBar/>
+                        <div className={classes.app}>
+                            <Routes>
+                                <Route path="/" element={<PlayGame/>}/>
+                            </Routes>
+                        </div>
+                    </div>
+                </Router>
+            </ThemeProvider>
+        )
+    }
 }
 
 export default withStyles(styles)(App)
